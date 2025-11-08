@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="hr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>minex.visual - Sanel Bulut</title>
+    <!-- Učitavanje Tailwind CSS-a --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Oswald:wght@200..700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000; /* Potpuno crna pozadina */
+            color: #f8fafc; /* Svijetli tekst */
+            overflow-x: hidden; /* Sprečava horizontalno skrolanje na malim ekranima */
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .text-red-primary {
+            color: #E53E3E; /* Jaka crvena boja */
+        }
+        .text-red-secondary {
+            color: #FC8181; /* Svijetla crvena za sjaj/akcente */
+        }
+        .cinematic-glow {
+            text-shadow: 0 0 10px rgba(229, 62, 62, 0.9), 0 0 20px rgba(252, 129, 129, 0.7); /* Jači sjaj */
+        }
+        .cinematic-credit-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300; /* Tanak font */
+            text-transform: uppercase;
+            letter-spacing: 0.12em; /* Šire praćenje */
+        }
+        .border-red-primary {
+            border-color: #E53E3E;
+        }
+        .video-embed-container iframe {
+            border-radius: 0.25rem; /* Oštriji rubovi za filmski izgled */
+        }
+
+        /* Glavni naslov sa Oswald fontom i dramatičnim sjajem */
+        .main-brand-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700; /* Podebljano */
+            text-transform: uppercase;
+            letter-spacing: 0.05em; /* Blago praćenje za bolju čitljivost */
+        }
+
+        /* Osnovni stilovi za sekcije */
+        section {
+            padding: 6rem 1rem; /* Veći padding za filmski osjećaj */
+        }
+        .navbar-red-dot::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background-color: #E53E3E;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out;
+        }
+        .navbar-red-dot.active::after,
+        .navbar-red-dot:hover::after {
+            opacity: 1;
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 768px) {
+            #mobile-menu {
+                background-color: #1a202c; /* Tamna pozadina za mobilni meni */
+                border-top: 1px solid rgba(229, 62, 62, 0.3);
+            }
+            #mobile-menu a {
+                padding: 0.75rem 1rem;
+                display: block;
+                color: #e2e8f0;
+                font-weight: 500;
+                transition: background-color 0.2s;
+            }
+            #mobile-menu a:hover {
+                background-color: rgba(229, 62, 62, 0.2);
+                color: #FC8181;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fiksna Navigacija --><nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-sm shadow-lg py-4 border-b border-red-primary/30">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-3xl font-bold text-red-primary cinematic-glow main-brand-title">minex.visual</div>
+            <div class="hidden md:flex space-x-8 cinematic-credit-text">
+                <a href="#pocetna" class="relative text-white hover:text-red-secondary transition duration-150 navbar-red-dot">Početna</a>
+                <a href="#o-meni" class="relative text-white hover:text-red-secondary transition duration-150 navbar-red-dot">O Meni</a>
+                <a href="#spotovi" class="relative text-white hover:text-red-secondary transition duration-150 navbar-red-dot">Muzički Spotovi</a>
+                <a href="#tv-emisije" class="relative text-white hover:text-red-secondary transition duration-150 navbar-red-dot">TV Emisije</a>
+                <a href="#kontakt" class="relative text-white hover:text-red-secondary transition duration-150 navbar-red-dot">Kontakt</a>
+            </div>
+            <!-- Mobilni Meni Dugme --><button class="md:hidden text-white hover:text-red-primary focus:outline-none" onclick="toggleMenu()">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- Mobilni Meni Dropdown --><div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 text-left">
+            <a href="#pocetna" class="cinematic-credit-text block" onclick="toggleMenu()">Početna</a>
+            <a href="#o-meni" class="cinematic-credit-text block" onclick="toggleMenu()">O Meni</a>
+            <a href="#spotovi" class="cinematic-credit-text block" onclick="toggleMenu()">Muzički Spotovi</a>
+            <a href="#tv-emisije" class="cinematic-credit-text block" onclick="toggleMenu()">TV Emisije</a>
+            <a href="#kontakt" class="cinematic-credit-text block" onclick="toggleMenu()">Kontakt</a>
+        </div>
+    </nav>
+
+    <!-- Hero Sekcija (Početna) --><section id="pocetna" class="relative h-screen flex items-center justify-center text-center bg-cover bg-center" style="background-image: url('https://placehold.co/1920x1080/000000/222222?text='); background-blend-mode: multiply; filter: grayscale(10%);">
+        <div class="absolute inset-0 bg-black opacity-80"></div>
+        <div class="relative z-10 container px-4">
+            <h1 class="text-6xl md:text-8xl font-extrabold text-red-primary cinematic-glow main-brand-title leading-tight">
+                MINEX.VISUAL
+            </h1>
+            <p class="cinematic-credit-text text-xl md:text-2xl text-red-secondary mt-4">
+                Video Editor & Post-Producer
+            </p>
+            <a href="#spotovi" class="mt-12 inline-block bg-red-primary text-white text-lg font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-red-secondary transition duration-300 transform hover:scale-105 cinematic-credit-text">
+                Pogledajte Radove &rarr;
+            </a>
+        </div>
+    </section>
+
+    <!-- Sekcija "Video Editor" (Istaknuta izjava) --><section class="py-16 md:py-24 bg-black border-t border-b border-red-primary/30">
+        <div class="container px-4 text-center">
+            <h2 class="text-5xl md:text-7xl font-extrabold text-white cinematic-glow main-brand-title">
+                VIDEO EDITOR
+            </h2>
+        </div>
+    </section>
+
+    <!-- Sekcija O MENI --><section id="o-meni" class="bg-gray-900 border-b border-red-primary/20">
+        <div class="container px-4">
+            <h2 class="text-4xl font-bold text-red-primary cinematic-glow mb-10 text-center main-brand-title">O MENI</h2>
+            <div class="max-w-4xl mx-auto text-gray-300 leading-relaxed text-lg">
+                <p class="mb-6">Moje ime je Sanel Bulut – poznat kao minex.visual. Bavim se video montažom, postprodukcijom i vizuelnim brendiranjem, gdje svaki kadar oblikujem s maksimalnom jasnoćom i kontrolom.</p>
+                <p class="mb-6">Tokom godina rada izgradio sam portfolio koji obuhvata muzičke spotove, TV emisije, kratke forme i vizuelne kampanje, uključujući projekte na regionalnoj sceni. Moj pristup je sistematizovan: od ideje do finalnog rendera, svaki korak je precizno definisan i usmjeren ka stvaranju vizuelnog autoriteta.</p>
+                
+                <h3 class="text-2xl font-bold text-red-secondary mt-8 mb-4 cinematic-credit-text">Specijalizovan sam za:</h3>
+                <ul class="list-disc list-inside space-y-2 text-gray-300">
+                    <li>Video montažu i postprodukciju – kreiranje ritma i emocije kroz detaljnu obradu.</li>
+                    <li>TV emisije i muzičke spotove – oblikovanje sadržaja koji spaja profesionalnu produkciju i prepoznatljiv vizuelni identitet.</li>
+                    <li>Photoshop i Premiere Pro workflowe – efikasne i jasne procedure koje garantuju kvalitet.</li>
+                    <li>Fotografiju i poster dizajn – minimalističke kompozicije koje naglašavaju identitet.</li>
+                    <li>Brendiranje – izgradnju vizuelnog sistema kroz monograme, tipografiju i estetsku dosljednost.</li>
+                </ul>
+                <p class="mt-8">Za mene vizuelni rad nije samo tehnički proces – to je način da se ideja pretoči u jasan i prepoznatljiv vizuelni jezik.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcija Muzički Spotovi --><section id="spotovi" class="bg-black border-b border-red-primary/20">
+        <div class="container px-4">
+            <h2 class="text-4xl font-bold text-red-primary cinematic-glow mb-12 text-center main-brand-title">Muzički Spotovi</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Spot 1: Milan Stankovic & Jala Brat & Buba Corelli - Pablo --><div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden group border border-gray-700 hover:border-red-primary transform hover:scale-[1.02] transition duration-300">
+                    <div class="aspect-video">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/WgdeKRS0Vdo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Milan Stankovic & Jala Brat & Buba Corelli - Pablo</h3>
+                        <p class="text-gray-400 text-sm">Ključni projekat koji spaja regionalne zvijezde.</p>
+                    </div>
+                </div>
+
+                <!-- Spot 2: Tasko ft. Inas - Balkan banda --><div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden group border border-gray-700 hover:border-red-primary transform hover:scale-[1.02] transition duration-300">
+                    <div class="aspect-video">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/o52wZPsxtj4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Tasko ft. Inas - Balkan banda</h3>
+                        <p class="text-gray-400 text-sm">Dinamična montaža za hit s regionalne scene.</p>
+                    </div>
+                </div>
+
+                <!-- Spot 3: Brzo Trci Ljanmi & Inas - G Klasa --><div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden group border border-gray-700 hover:border-red-primary transform hover:scale-[1.02] transition duration-300">
+                    <div class="aspect-video">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/fOgOTbHfujE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Brzo Trci Ljanmi & Inas - G Klasa</h3>
+                        <p class="text-gray-400 text-sm">Akcioni vizuali za brzi ritam "G Klase".</p>
+                    </div>
+                </div>
+
+                <!-- Spot 4: Inas - Da da da --><div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden group border border-gray-700 hover:border-red-primary transform hover:scale-[1.02] transition duration-300">
+                    <div class="aspect-video">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/WoQDCjmH_fk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Inas - Da da da</h3>
+                        <p class="text-gray-400 text-sm">Karakteristična montaža za prepoznatljiv Inasov stil.</p>
+                    </div>
+                </div>
+
+                <!-- Spot 5: Fatmir Sulejmani & Goca Trzan - Ukus zene --><div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden group border border-gray-700 hover:border-red-primary transform hover:scale-[1.02] transition duration-300">
+                    <div class="aspect-video">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/5n5FE_6jxIs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Fatmir Sulejmani & Goca Trzan - Ukus zene</h3>
+                        <p class="text-gray-400 text-sm">Emotivna priča prenesena kroz pažljivu postprodukciju.</p>
+                    </div>
+                </div>
+
+                <!-- Spot 6: Igor Buzov - Fiasco --><div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden group border border-gray-700 hover:border-red-primary transform hover:scale-[1.02] transition duration-300">
+                    <div class="aspect-video">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/EW_H_lUMXy0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Igor Buzov - Fiasco</h3>
+                        <p class="text-gray-400 text-sm">Vizuelno dinamičan spot koji prati energični ritam.</p>
+                    </div>
+                </div>
+
+                <!-- Spot 7: Enes Begović | Dobro jutro ljubavi --><div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden group border border-gray-700 hover:border-red-primary transform hover:scale-[1.02] transition duration-300">
+                    <div class="aspect-video">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/qfJsIqT8yBE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Enes Begović | Dobro jutro ljubavi</h3>
+                        <p class="text-gray-400 text-sm">Elegantna obrada za evergreen baladu.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcija TV EMISIJE --><section id="tv-emisije" class="bg-gray-900 border-b border-red-primary/20">
+        <div class="container px-4">
+            <h2 class="text-4xl font-bold text-red-primary cinematic-glow mb-12 text-center main-brand-title">TV Emisije i Promo Materijali</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- TV Emisija 1: JALA BRAT - 10 Stvari bez kojih ne mogu --><div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden group border border-gray-700 hover:border-red-primary transform hover:scale-[1.02] transition duration-300">
+                    <div class="aspect-video">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/WcxKO0fi1Mo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">JALA BRAT - 10 Stvari bez kojih ne mogu</h3>
+                        <p class="text-gray-400 text-sm">Montaža za popularni intervju/segment emisije.</p>
+                    </div>
+                </div>
+
+                <!-- TV Emisija 2: tv promo --><div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden group border border-gray-700 hover:border-red-primary transform hover:scale-[1.02] transition duration-300">
+                    <div class="aspect-video">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/UxVjfULCvBA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">TV Promocija</h3>
+                        <p class="text-gray-400 text-sm">Dinamična montaža za televizijske promotivne materijale.</p>
+                    </div>
+                </div>
+
+                <!-- TV Emisija 3: COBY o saradnji sa američkim producentima --><div class="bg-gray-900 rounded-xl shadow-2xl overflow-hidden group border border-gray-700 hover:border-red-primary transform hover:scale-[1.02] transition duration-300">
+                    <div class="aspect-video">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/pqxpOT4_Lnk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">COBY o saradnji sa američkim producentima</h3>
+                        <p class="text-gray-400 text-sm">Intervju sa popularnim producentom, editovan za televizijski format.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer --><footer id="kontakt" class="bg-gray-800 py-8 border-t border-red-primary/30">
+        <div class="container px-4 text-center">
+            <h2 class="text-3xl font-bold text-red-primary cinematic-glow mb-6 main-brand-title">Kontakt</h2>
+            <p class="text-gray-400 mb-2">&copy; 2024 minex.visual. Sva prava zadržana.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="mailto:vas.email@example.com" class="text-red-secondary hover:text-red-primary transition duration-150">Email</a>
+                <a href="#" class="text-red-secondary hover:text-red-primary transition duration-150">Instagram</a>
+                <a href="#" class="text-red-secondary hover:text-red-primary transition duration-150">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript za Mobilni Meni i Smooth Scrolling --><script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Close mobile menu if open
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+
+                if (targetElement) {
+                    const navbarHeight = document.querySelector('nav').offsetHeight;
+                    const offsetPosition = targetElement.offsetTop - navbarHeight;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add active class to navbar links based on scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.navbar-red-dot');
+            const navbarHeight = document.querySelector('nav').offsetHeight;
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - navbarHeight; // Adjust for navbar height
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Set initial active state on load
+        window.addEventListener('load', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.navbar-red-dot');
+            const navbarHeight = document.querySelector('nav').offsetHeight;
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - navbarHeight;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
